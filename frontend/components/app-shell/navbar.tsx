@@ -64,7 +64,7 @@ export function AppNavbarSkeleton() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-        <QuaryLogo className="text-sm" />
+        <QuarryCodeLogo className="text-sm" />
         <Button variant="ghost" size="sm" disabled>
           <div className="size-7 animate-pulse rounded-full bg-secondary" />
         </Button>

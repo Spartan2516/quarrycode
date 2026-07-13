@@ -53,7 +53,7 @@ create table code_chunks (
   end_line          int not null,
   content           text not null,
   symbol_name       text,
-  embedding         vector(1536),
+  embedding         vector(1024),
   content_hash      text not null,
   created_at        timestamptz not null default now()
 );

@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     github_oauth_redirect_uri: str = "http://localhost:8000/api/auth/github/callback"
 
     anthropic_api_key: str = ""
+    voyage_api_key: str = ""
 
     jwt_secret: str = ""
     jwt_algorithm: str = "HS256"

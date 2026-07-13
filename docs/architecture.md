@@ -62,9 +62,9 @@
 - pgvector extension for similarity search over code embeddings.
 - Row-Level Security (RLS) enforced so a user can only read their own repositories/chunks/chats.
 
-### AI layer (Anthropic Claude + embeddings)
-- Embeddings model generates vectors per code chunk at ingestion time.
-- Claude generates the final chat answer, given the user's question + top-K retrieved chunks as context, with instructions to cite file paths/line ranges.
+### AI layer (Anthropic Claude + Voyage AI embeddings)
+- Anthropic has no first-party embeddings endpoint; Voyage AI (Anthropic's recommended embeddings partner) generates vectors per code chunk at ingestion time via `voyage-code-3` (1024 dimensions, code-optimized).
+- Claude (`claude-opus-4-8`) generates the final chat answer, given the user's question + top-K retrieved chunks as context, with instructions to cite file paths/line ranges. Responses stream via SSE.
 
 ## 3. Database design
 
@@ -117,7 +117,7 @@ code_chunks (
   end_line          int not null,
   content           text not null,
   symbol_name       text,               -- function/class name if applicable
-  embedding         vector(1536),       -- pgvector column
+  embedding         vector(1024),       -- pgvector column (voyage-code-3)
   content_hash      text not null,      -- for incremental re-sync (skip unchanged chunks)
   created_at        timestamptz default now()
 )

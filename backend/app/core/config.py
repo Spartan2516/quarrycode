@@ -1,6 +1,7 @@
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import model_validator
 
 
 class Settings(BaseSettings):
@@ -24,6 +25,15 @@ class Settings(BaseSettings):
     jwt_secret: str = ""
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 60 * 24 * 7
+
+    @model_validator(mode="after")
+    def _require_jwt_secret_outside_dev(self) -> "Settings":
+        if self.environment != "development" and not self.jwt_secret:
+            raise ValueError(
+                "JWT_SECRET must be set outside development - an empty secret makes "
+                "session tokens forgeable."
+            )
+        return self
 
 
 @lru_cache

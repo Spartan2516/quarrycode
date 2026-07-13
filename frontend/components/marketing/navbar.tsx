@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api-client";
-import { QuarryLogo } from "./logo";
+import { QuaryLogo } from "./logo";
 import { GithubIcon } from "./icons";
 import { cn } from "@/lib/utils";
 
@@ -35,8 +35,8 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="#" aria-label="Quarry home">
-          <QuarryLogo className="text-base" />
+        <a href="#" aria-label="Quary home">
+          <QuaryLogo className="text-base" />
         </a>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -57,7 +57,7 @@ export function Navbar() {
             target="_blank"
             rel="noreferrer"
             className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            aria-label="Quarry on GitHub"
+            aria-label="Quary on GitHub"
           >
             <GithubIcon className="size-4" />
           </a>

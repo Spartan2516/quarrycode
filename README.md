@@ -1,13 +1,13 @@
-# Quarry
+# Quary
 
-AI-powered codebase intelligence. Connect a GitHub repository, and Quarry clones it, understands it, and lets you chat with it — grounded, cited answers instead of grepping.
+AI-powered codebase intelligence. Connect a GitHub repository, and Quary clones it, understands it, and lets you chat with it — grounded, cited answers instead of grepping.
 
 See [`docs/product-spec.md`](docs/product-spec.md), [`docs/architecture.md`](docs/architecture.md), and [`docs/development-plan.md`](docs/development-plan.md) for the full design.
 
 ## Structure
 
 ```
-quarry/
+quary/
   frontend/   Next.js 15 + TypeScript + Tailwind + shadcn/ui
   backend/    FastAPI + Python
   docs/       Product spec, architecture, development plan

@@ -54,7 +54,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mt-6 max-w-xl text-balance text-base text-muted-foreground md:text-lg"
         >
-          Connect a GitHub repository. Quarry clones it, understands it, and
+          Connect a GitHub repository. Quary clones it, understands it, and
           answers your questions — grounded in the real code, cited down to
           the line.
         </motion.p>

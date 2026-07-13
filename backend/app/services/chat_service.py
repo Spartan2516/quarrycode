@@ -15,7 +15,7 @@ MAX_TOKENS = 4096
 
 CITATION_PATTERN = re.compile(r"\[([^\[\]:]+):(\d+)-(\d+)\]")
 
-SYSTEM_PROMPT_TEMPLATE = """You are Quarry, an AI assistant that answers questions about the \
+SYSTEM_PROMPT_TEMPLATE = """You are Quary, an AI assistant that answers questions about the \
 GitHub repository "{repo_name}" by reasoning over retrieved source code.
 
 Rules:
@@ -82,22 +82,30 @@ async def stream_chat_response(
     messages = [{"role": m.role, "content": m.content} for m in history]
     messages.append({"role": "user", "content": user_message})
 
+    # Persisted immediately, before calling Claude, so the user's message
+    # survives a dropped connection or a failed generation.
+    db.add(ChatMessage(session_id=chat_session.id, role="user", content=user_message))
+    db.commit()
+
     client = anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key)
     full_text = ""
 
-    async with client.messages.stream(
-        model=CHAT_MODEL,
-        max_tokens=MAX_TOKENS,
-        system=system_prompt,
-        messages=messages,
-    ) as stream:
-        async for text in stream.text_stream:
-            full_text += text
-            yield f"data: {json.dumps(text)}\n\n"
+    try:
+        async with client.messages.stream(
+            model=CHAT_MODEL,
+            max_tokens=MAX_TOKENS,
+            system=system_prompt,
+            messages=messages,
+        ) as stream:
+            async for text in stream.text_stream:
+                full_text += text
+                yield f"data: {json.dumps(text)}\n\n"
+    except anthropic.APIError:
+        yield f"event: error\ndata: {json.dumps('The AI provider request failed.')}\n\n"
+        return
 
     citations = _parse_citations(full_text, retrieved_chunks)
 
-    db.add(ChatMessage(session_id=chat_session.id, role="user", content=user_message))
     db.add(
         ChatMessage(
             session_id=chat_session.id,

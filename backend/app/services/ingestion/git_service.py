@@ -11,7 +11,7 @@ class ClonedRepo:
 
 
 def clone_repository(clone_url: str, branch: str) -> ClonedRepo:
-    workdir = tempfile.mkdtemp(prefix="quarry-clone-")
+    workdir = tempfile.mkdtemp(prefix="quary-clone-")
     repo = git.Repo.clone_from(clone_url, workdir, branch=branch, depth=1)
     commit_sha = repo.head.commit.hexsha
     return ClonedRepo(path=workdir, commit_sha=commit_sha)

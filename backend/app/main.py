@@ -8,7 +8,7 @@ from app.core.config import get_settings
 
 settings = get_settings()
 
-app = FastAPI(title="Quarry API", version="0.1.0")
+app = FastAPI(title="Quary API", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware,

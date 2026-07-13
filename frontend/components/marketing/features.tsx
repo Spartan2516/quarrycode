@@ -58,7 +58,7 @@ export function Features() {
             Everything you need to actually trust the answer
           </h2>
           <p className="mt-4 text-balance text-muted-foreground">
-            Quarry is built around one idea: an AI answer about your code is
+            Quary is built around one idea: an AI answer about your code is
             only useful if you can verify it in one click.
           </p>
         </div>

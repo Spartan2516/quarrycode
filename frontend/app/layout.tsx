@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Quarry — Chat with your codebase",
+  title: "Quary — Chat with your codebase",
   description:
-    "Connect a GitHub repository and Quarry clones it, understands it, and answers questions about it with cited, grounded AI responses.",
+    "Connect a GitHub repository and Quary clones it, understands it, and answers questions about it with cited, grounded AI responses.",
 };
 
 export default function RootLayout({

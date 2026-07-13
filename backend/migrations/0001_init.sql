@@ -1,4 +1,4 @@
--- Quarry initial schema
+-- Quary initial schema
 -- Mirrors docs/architecture.md section 3.
 
 create extension if not exists vector;

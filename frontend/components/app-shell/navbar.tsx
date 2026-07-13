@@ -12,7 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { QuarryLogo } from "@/components/marketing/logo";
+import { QuaryLogo } from "@/components/marketing/logo";
 import { api, type User } from "@/lib/api-client";
 
 export function AppNavbar({ user }: { user: User }) {
@@ -33,7 +33,7 @@ export function AppNavbar({ user }: { user: User }) {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
         <Link href="/dashboard">
-          <QuarryLogo className="text-sm" />
+          <QuaryLogo className="text-sm" />
         </Link>
 
         <DropdownMenu>
@@ -64,7 +64,7 @@ export function AppNavbarSkeleton() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-        <QuarryLogo className="text-sm" />
+        <QuaryLogo className="text-sm" />
         <Button variant="ghost" size="sm" disabled>
           <div className="size-7 animate-pulse rounded-full bg-secondary" />
         </Button>

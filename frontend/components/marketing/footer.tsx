@@ -1,4 +1,4 @@
-import { QuarryLogo } from "./logo";
+import { QuaryLogo } from "./logo";
 import { GithubIcon, XIcon } from "./icons";
 
 const COLUMNS = [
@@ -34,7 +34,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-5">
           <div className="col-span-2">
-            <QuarryLogo />
+            <QuaryLogo />
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
               AI-powered codebase intelligence. Connect a repo, ask a
               question, get a cited answer.
@@ -45,7 +45,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 className="flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                aria-label="Quarry on GitHub"
+                aria-label="Quary on GitHub"
               >
                 <GithubIcon className="size-4" />
               </a>
@@ -54,7 +54,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 className="flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                aria-label="Quarry on Twitter"
+                aria-label="Quary on Twitter"
               >
                 <XIcon className="size-4" />
               </a>
@@ -83,7 +83,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-8 text-xs text-muted-foreground sm:flex-row">
-          <span>&copy; {new Date().getFullYear()} Quarry. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Quary. All rights reserved.</span>
           <div className="flex gap-6">
             <a href="#" className="hover:text-foreground">
               Privacy

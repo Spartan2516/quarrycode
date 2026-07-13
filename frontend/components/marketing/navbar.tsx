@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { api } from "@/lib/api-client";
 import { QuarryLogo } from "./logo";
 import { GithubIcon } from "./icons";
 import { cn } from "@/lib/utils";
@@ -60,12 +61,14 @@ export function Navbar() {
           >
             <GithubIcon className="size-4" />
           </a>
-          <Button size="sm" variant="ghost" className="text-sm">
-            Sign in
+          <Button size="sm" variant="ghost" className="text-sm" asChild>
+            <a href={api.githubLoginUrl()}>Sign in</a>
           </Button>
-          <Button size="sm" className="group text-sm">
-            Connect a repo
-            <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <Button size="sm" className="group text-sm" asChild>
+            <a href={api.githubLoginUrl()}>
+              Connect a repo
+              <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           </Button>
         </div>
 
@@ -92,10 +95,12 @@ export function Navbar() {
               </a>
             ))}
             <div className="mt-2 flex flex-col gap-2 border-t border-border/60 pt-4">
-              <Button variant="ghost" className="justify-start text-sm">
-                Sign in
+              <Button variant="ghost" className="justify-start text-sm" asChild>
+                <a href={api.githubLoginUrl()}>Sign in</a>
               </Button>
-              <Button className="text-sm">Connect a repo</Button>
+              <Button className="text-sm" asChild>
+                <a href={api.githubLoginUrl()}>Connect a repo</a>
+              </Button>
             </div>
           </div>
         </div>

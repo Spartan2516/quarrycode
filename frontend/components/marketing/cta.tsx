@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { api } from "@/lib/api-client";
 import { GithubIcon } from "./icons";
 
 export function Cta() {
@@ -30,10 +31,12 @@ export function Cta() {
               Quarry starts indexing immediately.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button size="lg" className="group h-11 px-6 text-sm">
-                <GithubIcon className="size-4" />
-                Connect with GitHub
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+              <Button size="lg" className="group h-11 px-6 text-sm" asChild>
+                <a href={api.githubLoginUrl()}>
+                  <GithubIcon className="size-4" />
+                  Connect with GitHub
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                </a>
               </Button>
             </div>
           </div>

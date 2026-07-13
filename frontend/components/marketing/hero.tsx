@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { api } from "@/lib/api-client";
 import { AiDemo } from "./ai-demo";
 import { GithubIcon } from "./icons";
 
@@ -64,13 +65,15 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
         >
-          <Button size="lg" className="group h-11 px-6 text-sm">
-            <GithubIcon className="size-4" />
-            Connect with GitHub
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          <Button size="lg" className="group h-11 px-6 text-sm" asChild>
+            <a href={api.githubLoginUrl()}>
+              <GithubIcon className="size-4" />
+              Connect with GitHub
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
           </Button>
-          <Button size="lg" variant="outline" className="h-11 px-6 text-sm">
-            See it in action
+          <Button size="lg" variant="outline" className="h-11 px-6 text-sm" asChild>
+            <a href="#pipeline">See it in action</a>
           </Button>
         </motion.div>
 

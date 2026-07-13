@@ -28,7 +28,7 @@ export function Cta() {
             </h2>
             <p className="mx-auto mt-4 max-w-md text-balance text-muted-foreground">
               No config, no setup docs to read first. Sign in with GitHub and
-              Quary starts indexing immediately.
+              QuarryCode starts indexing immediately.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button size="lg" className="group h-11 px-6 text-sm" asChild>

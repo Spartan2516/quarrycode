@@ -1,4 +1,4 @@
-# Quary — Development Plan
+# QuarryCode — Development Plan
 
 Execution proceeds phase by phase. Each phase produces working, reviewable output before the next begins. This mirrors the phases in the founding brief.
 
@@ -8,8 +8,8 @@ Execution proceeds phase by phase. Each phase produces working, reviewable outpu
 - [x] `docs/development-plan.md`
 
 ## Phase 1 — Repository initialization
-- Scaffold `quary/frontend` (Next.js 15 + TypeScript + Tailwind + shadcn/ui)
-- Scaffold `quary/backend` (FastAPI + Python project structure)
+- Scaffold `quarrycode/frontend` (Next.js 15 + TypeScript + Tailwind + shadcn/ui)
+- Scaffold `quarrycode/backend` (FastAPI + Python project structure)
 - Root-level config: `.gitignore`, `README.md`, env var templates for both apps
 - Install baseline dependencies for both apps
 - Verify both apps boot locally (`npm run dev`, `uvicorn` dev server)

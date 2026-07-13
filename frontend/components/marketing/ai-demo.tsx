@@ -73,7 +73,7 @@ export function AiDemo() {
         <span className="size-2.5 rounded-full bg-[#febc2e]" />
         <span className="size-2.5 rounded-full bg-[#28c840]" />
         <span className="ml-3 font-mono text-xs text-muted-foreground">
-          quary — acme/payments-api
+          quarrycode — acme/payments-api
         </span>
       </div>
 

@@ -1,8 +1,8 @@
-# Quary — Product Specification
+# QuarryCode — Product Specification
 
 ## 1. Vision
 
-Quary is an AI-powered codebase intelligence platform. A developer connects a GitHub repository and Quary builds a queryable knowledge layer over it — so instead of grepping, reading blame history, or pinging a teammate, they ask a question in plain English and get a grounded, cited answer.
+QuarryCode is an AI-powered codebase intelligence platform. A developer connects a GitHub repository and QuarryCode builds a queryable knowledge layer over it — so instead of grepping, reading blame history, or pinging a teammate, they ask a question in plain English and get a grounded, cited answer.
 
 Positioning: the "Cursor for understanding a codebase you didn't write." Not a code generator, not a linter — a comprehension tool.
 
@@ -16,7 +16,7 @@ Positioning: the "Cursor for understanding a codebase you didn't write." Not a c
 
 1. **Sign in** with GitHub OAuth.
 2. **Connect a repository** — pick from the user's GitHub repos (or paste a public repo URL).
-3. **Ingestion** — Quary clones the repo, scans files, chunks code, generates embeddings, stores them in a vector index. User sees live progress (files scanned, chunks embedded).
+3. **Ingestion** — QuarryCode clones the repo, scans files, chunks code, generates embeddings, stores them in a vector index. User sees live progress (files scanned, chunks embedded).
 4. **Chat** — once ingestion completes, the user lands in a chat interface scoped to that repository.
 5. **Ask questions** — natural language queries answered with Claude, grounded in retrieved code chunks, with inline citations (file path + line range) that link back to the source.
 6. **Iterate** — follow-up questions retain conversation context; citations let the user jump to exact code.

@@ -1,4 +1,4 @@
-# Quary — Architecture
+# QuarryCode — Architecture
 
 ## 1. System overview
 

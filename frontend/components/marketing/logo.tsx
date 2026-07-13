@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export function QuaryMark({ className }: { className?: string }) {
+export function QuarryCodeMark({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 32 32"
@@ -25,11 +25,11 @@ export function QuaryMark({ className }: { className?: string }) {
   );
 }
 
-export function QuaryLogo({ className }: { className?: string }) {
+export function QuarryCodeLogo({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2 font-semibold tracking-tight", className)}>
-      <QuaryMark className="text-primary" />
-      <span className="text-foreground">Quary</span>
+      <QuarryCodeMark className="text-primary" />
+      <span className="text-foreground">QuarryCode</span>
     </span>
   );
 }

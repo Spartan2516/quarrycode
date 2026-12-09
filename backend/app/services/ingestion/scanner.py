@@ -78,7 +78,7 @@ def scan_repository(repo_path: str) -> list[ScannedFile]:
         dirs[:] = [d for d in dirs if d not in ALWAYS_IGNORED_DIRS and not d.startswith(".")]
 
         for filename in files:
-            if filename in IGNORED_FILENAMES:
+            if filename in IGNORED_FILENAMES or filename.startswith('.'):
                 continue
 
             extension = os.path.splitext(filename)[1]
@@ -87,6 +87,8 @@ def scan_repository(repo_path: str) -> list[ScannedFile]:
                 continue
 
             absolute_path = os.path.join(root, filename)
+            if os.path.islink(absolute_path):
+                continue
             relative_path = os.path.relpath(absolute_path, repo_path)
 
             if spec.match_file(relative_path):
